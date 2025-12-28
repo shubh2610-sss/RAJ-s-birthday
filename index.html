@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Raj 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Fireworks canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.4);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    animation: pop 1s ease;
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+/* ===== RAJ NAME ANIMATION ===== */
+.name {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 3.2em;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.letter {
+    opacity: 0;
+    animation: flyIn 1.2s forwards;
+}
+
+.letter:nth-child(1) {
+    animation-delay: 0.2s;
+    transform: translateX(-200px);
+}
+
+.letter:nth-child(2) {
+    animation-delay: 0.5s;
+    transform: translateY(-200px);
+}
+
+.letter:nth-child(3) {
+    animation-delay: 0.8s;
+    transform: translateX(200px);
+}
+
+@keyframes flyIn {
+    60% { opacity: 1; transform: scale(1.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+/* ============================= */
+
+p {
+    font-size: 1.1em;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: #ffd700;
+    color: #333;
+    cursor: pointer;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <div class="name">
+        <span class="letter">R</span>
+        <span class="letter">A</span>
+        <span class="letter">J</span>
+    </div>
+
+    <p>
+      Happy birthday RAJ have a grate year
+      and many happy returnof the day
+    </p>
+
+    <button onclick="startParty()">Start the Party 🎵🎆</button>
+</div>
+
+<audio id="music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* MUSIC + CONFETTI */
+function startParty() {
+    document.getElementById("music").play();
+    launchConfetti();
+}
+
+/* CONFETTI */
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ",100%,50%)";
+        c.style.animationDuration =
+            Math.random() * 3 + 2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+resize();
+
+window.addEventListener("resize", resize);
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+function firework() {
+    const x = window.innerWidth / 2 + (Math.random() * 200 - 100);
+    const y = window.innerHeight / 3;
+    const particles = 60;
+
+    for (let i = 0; i < particles; i++) {
+        const angle = (Math.PI * 2) / particles * i;
+        const speed = Math.random() * 4 + 2;
+        let px = x, py = y;
+
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        const color = `hsl(${Math.random()*360},100%,60%)`;
+
+        let life = 60;
+        (function animate() {
+            if (life-- <= 0) return;
+            ctx.fillStyle = color;
+            ctx.fillRect(px, py, 3, 3);
+            px += vx;
+            py += vy;
+            requestAnimationFrame(animate);
+        })();
+    }
+}
+
+setInterval(() => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    firework();
+}, 1200);
+</script>
+
+</body>
+</html>
